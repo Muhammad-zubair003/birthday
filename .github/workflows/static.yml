@@ -1,43 +1,178 @@
-# Simple workflow for deploying static content to GitHub Pages
-name: Deploy static content to Pages
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 🎉</title>
 
-on:
-  # Runs on pushes targeting the default branch
-  push:
-    branches: ["main"]
+<style>
+body {
+  margin: 0;
+  background: #0f172a;
+  font-family: sans-serif;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+}
 
-  # Allows you to run this workflow manually from the Actions tab
-  workflow_dispatch:
+/* Screens */
+.screen {
+  position: absolute;
+  width: 100%;
+  top: 40%;
+  transform: translateY(-50%);
+  display: none;
+}
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+.active {
+  display: block;
+}
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
+/* Button */
+button {
+  margin-top: 30px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+  background: #ff4b5c;
+  color: white;
+}
 
-jobs:
-  # Single deploy job since we're just deploying
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          # Upload entire repository
-          path: '.'
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+/* Balloons */
+.balloon {
+  position: absolute;
+  bottom: -100px;
+  width: 40px;
+  height: 60px;
+  background: red;
+  border-radius: 50%;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-110vh); }
+}
+
+/* Lights (jharbati style) */
+.light {
+  position: absolute;
+  width: 8px;
+  height: 20px;
+  background: yellow;
+  border-radius: 50%;
+  animation: blink 1s infinite alternate;
+}
+
+@keyframes blink {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+
+/* Book */
+.book {
+  width: 85%;
+  max-width: 320px;
+  margin: auto;
+  background: #fff8dc;
+  color: #333;
+  padding: 20px;
+  border-radius: 10px;
+  transform: scale(0);
+  transition: 0.8s;
+}
+
+.open {
+  transform: scale(1);
+}
+
+/* Responsive */
+h1 {
+  font-size: 28px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Screen 1 -->
+<div id="s1" class="screen active">
+  <h1>🎁 স্পেশাল গিফট তোমার জন্য! 🥰</h1>
+  <button onclick="next(1)">এখানে ক্লিক করো তো! 😁</button>
+</div>
+
+<!-- Screen 2 -->
+<div id="s2" class="screen">
+  <h1>🎉 Happy Birthday 🥰 <br> বোনু! তাবাসসুম!</h1>
+  <button onclick="next(2)">Next</button>
+</div>
+
+<!-- Screen 3 -->
+<div id="s3" class="screen">
+  <h1>🎂 শুভ জন্মদিন 🎂</h1>
+  <button onclick="next(3)">আরও আছে......!</button>
+</div>
+
+<!-- Screen 4 (Book) -->
+<div id="s4" class="screen">
+  <div id="book" class="book">
+    <h2>💌 শুভ জন্মদিন বোন! </h2>
+    <p>
+      তোমার জীবন হোক আনন্দে ভরা 🌸<br><br>
+      প্রতিটা দিন কাটুক অনেক অনেক সুখে 💖<br><br>
+      সবসময় হাসিখুশি থাকো 😊<br><br>
+	আল্লাহ্‌ তোমাকে নেক হায়াত দান করুন! 😊<br><br>
+      		<br><br>
+		
+      তোমার ভাই,<br><br>
+জুবাইর মুহাম্মদ জামি
+    </p>
+  </div>
+</div>
+
+<script>
+function next(step) {
+  document.getElementById("s" + step).classList.remove("active");
+  document.getElementById("s" + (step+1)).classList.add("active");
+
+  // Balloons + lights on 2nd screen
+  if(step === 1){
+    createBalloons();
+    createLights();
+  }
+
+  // Open book
+  if(step === 3){
+    setTimeout(()=>{
+      document.getElementById("book").classList.add("open");
+    },300);
+  }
+}
+
+// Balloons
+function createBalloons(){
+  for(let i=0;i<10;i++){
+    let b = document.createElement("div");
+    b.className = "balloon";
+    b.style.left = Math.random()*100 + "vw";
+    b.style.background = `hsl(${Math.random()*360},70%,60%)`;
+    b.style.animationDuration = (4 + Math.random()*3) + "s";
+    document.body.appendChild(b);
+  }
+}
+
+// Lights
+function createLights(){
+  for(let i=0;i<20;i++){
+    let l = document.createElement("div");
+    l.className = "light";
+    l.style.top = Math.random()*100 + "vh";
+    l.style.left = Math.random()*100 + "vw";
+    document.body.appendChild(l);
+  }
+}
+</script>
+
+</body>
+</html>
